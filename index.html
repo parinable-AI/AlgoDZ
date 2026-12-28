@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#132a6b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <title>Algo DZ - محرر الخوارزميات</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="icon-192.png" alt="">
+      <div>
+        <h1>Algo DZ</h1>
+        <small>محرر الخوارزميات - برمجة الأستاذ جحا عبد السلام</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <input id="projectName" class="project-name" aria-label="اسم الخوارزمية" placeholder="اسم الملف">
+      <select id="examples" class="btn" aria-label="أمثلة"><option value="">أمثلة…</option></select>
+      <button id="newBtn" class="btn btn-light">جديد</button>
+      <button id="saveBtn" class="btn btn-primary">حفظ</button>
+      <button id="exportBtn" class="btn btn-light">تنزيل</button>
+      <button id="openBtn" class="btn btn-light">فتح</button>
+      <input id="fileInput" type="file" accept=".algo,.txt,text/plain" hidden>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" id="palette">
+      <h2>التعليمات</h2>
+    </aside>
+
+    <section class="editor">
+      <div class="editor-toolbar">
+        <span id="statusText" role="status">جاهز</span>
+        <div class="toolbar-actions">
+          <button id="stepBtn" class="btn btn-light">خطوة واحدة</button>
+          <button id="runBtn" class="btn btn-run">▶ تنفيذ</button>
+          <button id="stopBtn" class="btn btn-stop">■ إيقاف</button>
+        </div>
+      </div>
+      <div class="symbols" id="symbols" dir="ltr"></div>
+      <div class="code-area" dir="ltr">
+        <pre id="gutter" aria-hidden="true"></pre>
+        <div class="code-box">
+          <div id="lineMark" class="hidden"></div>
+          <pre id="highlight" aria-hidden="true"></pre>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="الخوارزمية"></textarea>
+        </div>
+      </div>
+      <div class="console">
+        <div class="console-head"><strong>نافذة التنفيذ</strong><button id="clearBtn" type="button">مسح</button></div>
+        <div id="output" role="log" aria-live="polite"></div>
+        <form id="inputForm" class="hidden">
+          <label id="inputLabel" for="input"></label>
+          <input id="input" dir="auto" autocomplete="off" autocapitalize="off">
+          <button class="btn btn-primary">إدخال</button>
+        </form>
+      </div>
+    </section>
+
+    <aside class="properties">
+      <h2>المتغيرات</h2>
+      <p id="varsEmpty" class="properties-empty">تظهر هنا قيم المتغيرات أثناء التنفيذ.</p>
+      <table id="vars" class="hidden"><tbody></tbody></table>
+    </aside>
+  </main>
+
+  <script src="js/interpreter.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/flowchart.js"></script>
+</body>
+</html>
